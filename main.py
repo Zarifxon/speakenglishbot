@@ -10,7 +10,15 @@ from oxfordlookup import getDefinitions
 from googletrans import Translator
 translator = Translator()
 
-API_TOKEN = '6538916388:AAE6PxrH9mFo3kuZHYKAFUDts-alGEDXWyY'
+import os
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:  # python-dotenv o'rnatilmagan bo'lsa, oddiy muhit o'zgaruvchilari ishlatiladi
+    pass
+
+API_TOKEN = os.environ["BOT_TOKEN"]
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
