@@ -1,7 +1,15 @@
 import requests
 
-app_id = "62b446b5"
-app_key = "c2fe6960887f53b88999a767283d7e34"
+import os
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:  # python-dotenv o'rnatilmagan bo'lsa, oddiy muhit o'zgaruvchilari ishlatiladi
+    pass
+
+app_id = os.environ["OXFORD_APP_ID"]
+app_key = os.environ["OXFORD_APP_KEY"]
 language = "en-gb"
 
 def getDefinitions(word_id):
